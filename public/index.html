@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Lignée, arbre généalogique</title>
+<meta name="claude:search" content="Application de généalogie en français. On saisit sa famille, l'app dresse un arbre en éventail zoomable, indique quelles archives françaises et européennes consulter, cherche des ancêtres avec Claude, lit les photos d'actes et rédige le récit familial. Vues arbre, documents, chronologie, carte, récit et recherches. Autres noms : arbre généalogique, family tree, fan chart, GEDCOM.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
+<link rel="stylesheet" href="app.css" id="css"></head>
+<body>
+<div id="app" data-view="arbre">
+ <section id="v-arbre" class="v"><canvas id="fan" aria-label="Arbre en éventail"></canvas><div id="ped" hidden></div><div id="tip" hidden></div></section>
+ <section id="v-documents" class="v scroll" hidden></section>
+ <section id="v-chronologie" class="v scroll" hidden></section>
+ <section id="v-lieux" class="v" hidden><canvas id="map" aria-label="Carte des lieux de la famille"></canvas><p id="credit">Natural Earth, IGN, GeoNames</p></section>
+ <section id="v-recit" class="v scroll paper" hidden></section>
+ <section id="v-recherches" class="v scroll" hidden></section>
+ <header id="top"><button class="pill logo" id="b-logo" aria-haspopup="menu"><i>Lignée</i><svg class="i"><use href="#i-down"/></svg></button><div id="mid"></div><div class="row"><button class="pill" id="b-find"><svg class="i"><use href="#i-find"/></svg><span>Chercher</span><kbd>⌘K</kbd></button><button class="pill ico" id="b-add" aria-label="Ajouter"><svg class="i"><use href="#i-plus"/></svg></button><button class="pill dark" id="b-share">Partager</button></div></header>
+ <div id="banner"></div>
+ <footer id="bot"><nav class="pill seg" id="nav" aria-label="Vues"></nav><div class="row" id="ctl"></div></footer>
+ <aside id="panel" hidden aria-label="Fiche"></aside>
+ <div id="viewer" hidden></div>
+ <div id="modal" hidden></div>
+ <div id="menu" hidden role="menu"></div>
+ <div id="toast" role="status" aria-live="polite"></div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="d" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></g>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol><symbol id="i-find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-dots" viewBox="0 0 24 24"><path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="2.6"/></symbol><symbol id="i-tree" viewBox="0 0 24 24"><circle cx="12" cy="18" r="2.2"/><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M12 15.800V12H6V8.200M12 12h6V8.200"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="m5 19 1-4L16 5l3 3L9 18z"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="m10 7 5 5-5 5"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="m14 7-5 5 5 5"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M5 9V5h4M15 5h4v4M19 15v4h-4M9 19H5v-4"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 4 8 4-8 4-8-4zM4 12l8 4 8-4M4 16l8 4 8-4"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 4h7l4 4v12H7zM14 4v4h4M10 12h5M10 15.500h5"/></symbol><symbol id="i-path" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h6a4 4 0 0 1 0 8h-4a4 4 0 0 0 0 4h6"/></symbol>
+<symbol id="i-aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 4v5M12 15v5M4 12h5M15 12h5"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8h.01"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><path d="M5 7h14v12H5zM5 11h14M9 4v4M15 4v4"/></symbol><symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 5v10M8 11l4 4 4-4M5 19h14"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="m6 12.500 4 4L18 8"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></symbol><symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h4l1.500-2h5L16 8h4v11H4z"/><circle cx="12" cy="13" r="3.200"/></symbol>
+</defs></svg>
+<script src="ad.js"></script><script src="core.js"></script><script src="app.js"></script><script src="pilot.js"></script>
+</body></html>

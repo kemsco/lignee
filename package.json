@@ -1,0 +1,7 @@
+{
+  "name": "lignee",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lignée : application de généalogie et relais vers des sources d'archives ouvertes"
+}

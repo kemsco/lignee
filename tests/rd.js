@@ -1,0 +1,5 @@
+const fs=require('fs'),D={};for(const l of fs.readFileSync(process.argv[2],'utf8').split('\n').filter(Boolean)){try{const a=JSON.parse(l);if(a.id){D[a.id]=a.data;D[a.id]._v=a.version}}catch{}}
+console.log(Object.entries(D).map(([k,v])=>k+' v'+v._v+' '+(v.updated?new Date(v.updated).toISOString()+' r'+v.r+' n'+v.n:'')).join('\n'));
+const m=D['m-t9396et6'];let s='';for(let i=0;i<m.n;i++)s+=D[`c-${m.id}-${m.r}-${i}`].s;const t=JSON.parse(require('zlib').gunzipSync(Buffer.from(s.slice(8),'base64')));fs.writeFileSync('ut3.json',JSON.stringify(t));
+for(const i in t.people){const p=t.people[i];console.log(i,p.g,p.s,p.x,'f:'+(p.f||''),'m:'+(p.m||''),p.b?.d||'',p.b?.p||'','+',p.e?.d||'',p.e?.p||'',p.t,p.pv?'PV'+p.sc:'',p.o||'',(p.note||'').slice(0,200).replace(/\n/g,' '))}
+console.log('cands',t.cands.map(c=>[c.li,t.people[c.of]?.g,c.g,c.s,c.sc].join(' ')));console.log(t.log.slice(-14).map(l=>new Date(l.at).toISOString().slice(11,16)+' '+l.h+' :: '+(l.x||'').slice(0,350)).join('\n'));console.log('auto',t.auto,'done',Object.keys(t.done||{}).length)
